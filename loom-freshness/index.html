@@ -469,8 +469,8 @@ body:has(#fresh-guide[open]){overflow:hidden}
     </details>
     <details data-topic="gaps"><summary>What if a Jira release is vague?</summary><p>A release starts a check. Loom looks for a shipped story or current instructions that contradict the recorded step. If the change is unclear, check Monitoring activity. A generic release alone never flags a video.</p></details>
     <details><summary>Can Loom detect changes without Jira?</summary><p>An approved Confluence page can trigger a check. A source must identify the same workflow, audience and version. Official external updates and private viewer reports are Phase 2 examples. Keep scheduled reviews for undocumented changes.</p></details>
-    <details><summary>Does a newer recording prove the old one is wrong?</summary><p>No. The newer demo might show a beta, a different role or another platform. The Phase 1 experiment measures extra matches in the background, without alerts. More scenarios lets you preview a possible future review.</p></details>
-    <details><summary>Which recordings and documents can Loom access?</summary><p>Admins select approved sources and demo folders. Reviewers must have access to the source. Private recordings and unapproved meetings are excluded. Never include internal links or sensitive details in viewer notes. Regulated flows still need scheduled human approval.</p></details>
+    <details><summary>Does a newer recording prove the old one is wrong?</summary><p>No. The newer demo might show a beta, a different role or another platform. In Phase 2, owners can compare approved demo recordings. Check the role and rollout before proposing a correction.</p></details>
+    <details><summary>Which recordings and documents can Loom access?</summary><p>Admins select sources. Approved recording folders are a Phase 2 option. Reviewers must have access to the source. Private recordings and unapproved meetings are excluded. Never include internal links or sensitive details in viewer notes. Regulated flows still need scheduled human approval.</p></details>
     <details data-topic="signals">
       <summary>What triggers a review?</summary>
       <p class="signal-example"></p>
@@ -686,17 +686,30 @@ function seed(){
  for(const v of list)v.unlinked=[];
  return {list,monitor:{chat:true,hand:true,gem:true,jira:true,invite:true},failed:{},seen:true,serial:100,before:true,examples:{},decisions:[]}
 }
-const scenarioNames={joined:'Vague release with supporting evidence',explicit:'Detailed Jira release',empty:'Vague release without evidence',conflict:'Conflicting instructions',loom:'Newer Loom recording',docs:'Confluence update without Jira'};
+const scenarioNames={joined:'Vague release with supporting evidence',explicit:'Detailed Jira release',empty:'Vague release without evidence',conflict:'Conflicting instructions',loom:'Newer Loom recording · Phase 2',docs:'Confluence update without Jira'};
 function scenarioItem(k,t){
- const [i,desc]={joined:['Layers','A shipped story and Confluence explain a vague release.'],explicit:['FileText','The release itself names the old and new paths.'],empty:['Activity','Monitoring activity only. No video alert.'],conflict:['CircleAlert','Two web sources disagree. Ask the owner to verify.'],loom:['Video','Experiment · Compare two recordings from approved folders.'],docs:['BookOpen','An updated web guide starts the check.']}[k];
- return `<button type="button" class="caseAction" data-a="sample:${k}">${icon(i)}<span><b>${t}</b><small>${desc}</small></span>${icon('ChevronRight')}</button>`
+ const [i,desc]={joined:['Layers','A shipped story and Confluence explain a vague release.'],explicit:['FileText','The release itself names the old and new paths.'],empty:['Activity','Monitoring activity only. No video alert.'],conflict:['CircleAlert','Two web sources disagree. Ask the owner to verify.'],loom:['Video','Compare recordings from approved folders.'],docs:['BookOpen','An updated web guide starts the check.']}[k];
+ return `<button type="button" class="caseAction" aria-label="${esc(t)}" data-a="sample:${k}">${icon(i)}<span><b>${t}</b><small>${desc}</small></span>${icon('ChevronRight')}</button>`
+}
+const exampleNames={chat:'ChatGPT',hand:'Confluence policy change',gem:'Gemini',fig:'Figma'};
+let beforeScenario=null;
+function clearContext(){
+ stopClock();clearTimeout(note.timer);$('#toast').className='';$('#toast').textContent='';
+ id=idx=sec=0;speed=1;order='Recent';view='Grid';sort='Impact';demoViewer='C';queue='All';
+ playing=viewer=embedded=dismissed=menu=false;studio=correction=returnTo=null;
+ page=from='library';tab='Overview';filter='All videos';query='';
+}
+function resetSample(k){
+ if(!db.sandbox)beforeScenario=db;
+ clearContext();db=seed();db.sandbox=true;db.caseName=k;
+ if(k==='loom')db.scope=['Product demos'];
 }
 function lab(k){
- db=seed();db.sandbox=true;db.scope=['Product demos'];db.mode=k;id=3;idx=0;sec=0;studio=null;correction=null;queue='All';page='library';viewer=false;returnTo=null;from='library';filter='All videos';release(k)
+ resetSample(k);id=3;release(k)
 }
 const hold=s=>!!s&&s.src==='jira'&&s.change==='jira'&&!s.confirmed&&['loom','conflict'].includes(db.mode);
-const signalLabel=()=>({joined:'Jira + Confluence',explicit:'Jira release',empty:'Jira release',docs:'Confluence update',conflict:'Conflicting sources',loom:'Recording comparison',enriched:'Owner clarification'})[db.mode]||'Jira release';
-const eventName=()=>({docs:'Web guide v12',loom:'Experiment',conflict:'TRX-4821 · Check required',empty:'TRX-4821',enriched:'TRX-4821'})[db.mode]||'TRX-4821';
+const signalLabel=()=>({joined:'Jira + Confluence',explicit:'Jira release',empty:'Jira release',docs:'Confluence update',conflict:'Conflicting sources',loom:'Recording comparison · Phase 2',enriched:'Owner clarification'})[db.mode]||'Jira release';
+const eventName=()=>({docs:'Web guide v12',loom:'Phase 2',conflict:'TRX-4821 · Check required',empty:'TRX-4821',enriched:'TRX-4821'})[db.mode]||'TRX-4821';
 const groupSource=()=>({joined:'Search experience improvements · Story + web guide',explicit:'Release confirms the new web path',docs:'Current customer guide · No release needed',enriched:'Product owner confirmed the new web path'})[db.mode]||signalLabel();
 function trail(){
  const rel=['Jira release · TRX-4821','Trigger · Released yesterday','Search experience improvements. No interface details supplied.','Layers'];
@@ -744,13 +757,13 @@ function inspect(n,only){
  ${jiraOpen().length?btn('bulk','Review together','Layers'):''}`)
 }
 function resolveConflict(s){
- return `<div class="eventBox">${db.mode==='loom'?'<b>Experiment · Review preview</b><p>In the pilot, this comparison runs silently. No alert goes to the owner.</p>'+btn('duet','Compare recordings','Video'):'<b>Conflicting evidence</b><p>No correction drafted. Check the path as a web viewer before publishing.</p>'}
+ return `<div class="eventBox">${db.mode==='loom'?'<b>Phase 2 · Newer recording</b><p>Check the role and rollout before deciding whether the original step is outdated.</p>'+btn('duet','Compare recordings','Video'):'<b>Conflicting evidence</b><p>No correction drafted. Check the path as a web viewer before publishing.</p>'}
  <div class="row">${primary('verifyPath','Confirm change')}${link('mismatch','Different role or environment')}</div></div>`
 }
 function duet(){
  if(!db.scope?.includes('Product demos'))return settings();
  const v=db.list[3];
- pop('Compare recordings',`<div class="duet"><small>Experimental preview · Approved folder: Product demos</small><div class="sides">
+ pop('Compare recordings',`<div class="duet"><small>Phase 2 · Approved folder: Product demos</small><div class="sides">
  <div><h3>Original tutorial · 00:42</h3><small>Three months ago</small><div class="recframe">${searchFrame(v,1,false,0)}</div><p>${esc(v.steps[0].old)}</p></div>
  <div><h3>New search experience · 01:18</h3><small>Yesterday</small><div class="recframe">${searchFrame(v,1,true,1)}</div><p>Open Filters and choose Save Search.</p></div></div>
  <p>These are sample frames. A beta, a different role or a partial rollout could explain the difference. Test the viewer’s version first.</p>
@@ -763,23 +776,20 @@ function manageEvidence(){
  return `<p>Check only sources that the workspace approves and the reviewer can access.</p>
  <div class="signalSrc"><b>Jira · Connected</b><small>Tracxn releases and linked stories marked shipped</small></div>
  <div class="signalSrc"><b>Confluence · Connected</b><small>Published customer guides in Product Education</small></div>
- <div class="signalSrc"><b>Loom · Experiment</b><small>${db.scope?.length?'Approved: '+db.scope.join(', '):'Off · No demo folders selected'}</small>${link('scope','Choose approved folders','Settings')}</div>
+ <div class="signalSrc"><b>Loom · Phase 2</b><small>${db.scope?.length?'Approved: '+db.scope.join(', '):'Off · No demo folders selected'}</small>${link('scope','Choose approved folders','Settings')}</div>
  <div class="signalSrc"><b>External help centres · Phase 2</b><small>Official documentation and public changelogs</small></div>
  <div class="signalSrc"><b>Viewer reports · Phase 2</b><small>Private reports from shared links and embedded players</small></div>
  ${link('activity','Monitoring activity','Activity')}`
 }
 function settings(){
- return pop('Approved Loom folders',`<p>Admin preview · Only compare approved product demos. Exclude private videos and meetings. Removing a folder stops comparison.</p><div class="scopeForm">${['Product demos','Education walkthroughs'].map((x,i)=>check('folder'+i,x,db.scope?.includes(x))).join('')}</div><small>Phase 1 experiment: count additional verified matches without sending alerts.</small>`,'Save selection','folders','Back','sources')
+ return pop('Approved Loom folders',`<p>Phase 2 · Only compare approved product demos. Exclude private videos and meetings. Removing a folder stops comparison.</p><div class="scopeForm">${['Product demos','Education walkthroughs'].map((x,i)=>check('folder'+i,x,db.scope?.includes(x))).join('')}</div><small>Phase 2 · Check the audience and platform before acting on a difference.</small>`,'Save selection','folders','Back','sources')
 }
 function activityBox(){
- return `<section class="box"><div class="between"><b>Monitoring activity</b>${mini('activity','Activity','View monitoring activity')}</div><p>${db.before?'Waiting for the next change.':db.mode==='empty'?'Release checked · Insufficient evidence':db.mode==='loom'?'Experiment · No owner alert':signalLabel()+' · '+eventName()}</p>${link('activity','See checks and coverage')}</section>`
+ return `<section class="box"><div class="between"><b>Monitoring activity</b>${mini('activity','Activity','View monitoring activity')}</div><p>${db.before?'Waiting for the next change.':db.mode==='empty'?'Release checked · Insufficient evidence':db.mode==='loom'?'Phase 2 · Compare approved recordings':exampleNames[db.caseName]||signalLabel()+' · '+eventName()}</p>${link('activity','See latest check')}</section>`
 }
 function activity(){
- return pop('Monitoring activity',`<small>Latest check · Sample data</small><div class="eventBox">${db.before?'Monitoring is on. No product change received.':db.mode==='empty'?insufficient():`<b>${signalLabel()}</b><p>${db.mode==='conflict'?'Sources disagree. Confirm in the web app.':db.mode==='loom'?'Approved demos only · No pilot notifications.':groupSource()}</p>${link('inspect:3','Inspect evidence','Layers')}`}</div>
- <h3>Historical replay</h3><small>Illustrative validation set · Not live results</small>
- <p>Of 40 known workflow changes, 12 had usable release notes. Shipped stories explained 10 more and Confluence added 6. That gives 28 of 40 changes with evidence (70%).</p>
- <p>The recording experiment uncovered 3 additional candidates. Two passed manual checks, bringing coverage to 30 of 40 (75%).</p>
- <small>Coverage measures available evidence. Recall measures which outdated steps Loom actually found. No alert does not verify a video.</small>${link('sources','Manage sources','Settings')}`)
+ return pop('Monitoring activity',`<small>Latest check · Sample data</small><div class="eventBox">${db.before?'Monitoring is on. No product change received.':db.mode==='empty'?insufficient():`<b>${signalLabel()}</b><p>${db.mode==='conflict'?'Sources disagree. Confirm in the web app.':db.mode==='loom'?'Phase 2 · Approved recordings only.':groupSource()}</p>${link('inspect:3','Inspect evidence','Layers')}`}</div>
+ <p>When a check finds no specific change, continue scheduled reviews. No alert does not mean the video was verified.</p>${link('sources','Manage sources','Settings')}`)
 }
 function insufficient(){
  return `<b>Release checked · Insufficient evidence</b><p>TRX-4821 says “Search experience improvements.” No linked story or current guide identifies a changed step. No video was flagged or verified.</p>
@@ -821,6 +831,7 @@ function attachReport(v,r,manual){
  z.reports.push(r);score(v,z)
 }
 function demoExample(k){
+ resetSample(k);if(k==='fig')return detailFor(5,'Freshness');
  const v=db.list[{gem:2,chat:0,hand:1}[k]],s=v.steps[0];
  if(!db.examples[k]){
  db.examples[k]=true;db.seen=false;
@@ -857,8 +868,8 @@ function presenterBar(){
  if(location.hash==='#product'||(viewer&&!returnTo))return '';
  const controls=viewer?
  `<select id="persona" aria-label="Preview viewer">${opts(["C","D","E"].map(x=>[x,"Viewer "+x]),demoViewer)}</select>${btn('surface',embedded?'Show shared link':'Show embed',embedded?'Link':'CodeXml')+btn('exit','Back to owner','X')}`:
- `${db.sandbox?btn('mainDemo','Back to main demo','Undo2'):''}${db.before?primary('trigger','Simulate Jira release','Zap'):''}${btn('examples','More scenarios','Grid2x2')}${btn('reset','Restart demo','RotateCcw')}<a href="#product" class="product-link" title="Hide demo controls. Use browser Back to return.">Product only</a>`;
- return `<section class="presenter" aria-label="Prototype controls"><div class="identity">${icon('Presentation')}<strong>${viewer?'Viewer preview':'Concept prototype'}</strong><span>${db.sandbox?'Scenario preview · '+scenarioNames[db.mode]:'Sample data · Nothing is sent to Jira or viewers.'}</span></div><div class="presenter-actions">${controls}</div></section>`
+ `${db.sandbox?btn('mainDemo','Back to main demo','Undo2'):''}${db.before&&!db.sandbox?primary('trigger','Simulate Jira release','Zap'):''}${btn('examples','More scenarios','Grid2x2')}${btn('reset','Restart demo','RotateCcw')}<a href="#product" class="product-link" title="Hide demo controls. Use browser Back to return.">Product only</a>`;
+ return `<section class="presenter" aria-label="Prototype controls"><div class="identity">${icon('Presentation')}<strong>${viewer?'Viewer preview':'Concept prototype'}</strong><span>${db.sandbox?'Scenario preview · '+(scenarioNames[db.caseName]||exampleNames[db.caseName]):'Sample data · Nothing is sent to Jira or viewers.'}</span></div><div class="presenter-actions">${controls}</div></section>`
 }
 function evidence(v,s){
  if(s.src==='jira'&&sourceMatch(s))return multiProof(v,s);
@@ -904,13 +915,13 @@ function review(v,s){
  ${hist}`
 }
 function extraExamples(){
- return pop('More scenarios',`<p>Explore a sample without changing your main demo. Return with Back to main demo.</p>
+ return pop('More scenarios',`<p>Each scenario starts fresh. Back to main demo restores your work.</p>
  ${Object.entries(scenarioNames).map(([key,t])=>scenarioItem(key,t)).join('')}
  <h3>Other examples</h3>
  ${action('extra:gem','Flag','Gemini · Two viewer reports','Different problems, no confirmed source change.')}
  ${action('extra:chat','Globe','ChatGPT · 18 Dec 2025','Historical example of a terminology change.')}
  ${action('extra:hand','BookOpen','Confluence · Policy change','An approval step applies to enterprise accounts only.')}
- ${action('review:5','Layers','Figma · Monitoring setup','Confirm a suggested tool and source.')}`)
+ ${action('extra:fig','Layers','Figma · Monitoring setup','Confirm a suggested tool and source.')}`)
 }
 
 
@@ -1445,7 +1456,7 @@ case 'jira':s.task={...d,no:s.task?.no||(d.project==='Product'?'PROD-':'EDU-')+(
 case 'connect':db.monitor[d.src]=true;linked(d.src).forEach(x=>x.ignored=false);return done(sources[d.src][0]+' monitoring enabled · Source linked');
 
 case 'report':return reportForm(d,v);
-case 'reset':db=seed();id=idx=sec=0;order='Recent';view='Grid';sort='Impact';demoViewer='C';studio=null;correction=null;speed=1;save();modal.close();change('library');return note('Before release · No open alerts')
+case 'reset':clearContext();beforeScenario=null;db=seed();save();modal.close();change('library');return note('Before release · No open alerts')
 case 'batch':return batch(f,d,error);
 case 'linkReport':return linkReport(d);
 case 'restore':return restore();
@@ -1487,7 +1498,7 @@ case 'library':case 'hub':return change(a);
 case 'trigger':if(!viewer&&location.hash!=='#product')return release();return;
 case 'bulk':return bulk();
 case 'undo':return undo();
-case 'mainDemo':db=read();id=idx=sec=0;correction=studio=null;filter='All videos';return change(db.before?'library':'hub');
+case 'mainDemo':clearContext();db=beforeScenario||read();beforeScenario=null;return change(db.before?'library':'hub');
 case 'sample':return lab(k);
 case 'inspect':return inspect(+k);
 case 'recordInfo':return inspect(+k,+j);
