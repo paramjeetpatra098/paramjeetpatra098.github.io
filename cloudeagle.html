@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An IT admin needs a list of active users. I designed a way to spot missing records before approving a production sync.">
+  <title>CloudEagle Integration Builder · Product case study · Paramjeet Patra</title>
+  <link rel="stylesheet" href="styles.css?v=792440c">
+  <link rel="stylesheet" href="case-studies.css">
+</head>
+<body class="study-page cloudeagle">
+  <header class="nav">
+    <a class="brand" href="./" aria-label="Paramjeet Patra home">PP</a>
+    <nav aria-label="Portfolio">
+      <a class="studies-link" href="./#case-studies">← Case studies</a>
+      <a class="nav-cta" href="mailto:paramjeetpatra098@gmail.com">Let's talk</a>
+    </nav>
+  </header>
+  <main>
+    <article class="study">
+      <header class="study-intro">
+        <p class="eyebrow">PRODUCT CASE STUDY &nbsp; / &nbsp; AI · PLATFORM</p>
+        <h1>When is an AI-generated integration ready to run?</h1>
+        <p class="lede">“Fetch all active users” sounds like a small request. For an IT admin reviewing software licences, a connector that silently skips half the users could be worse than waiting for engineering.</p>
+        <p class="byline"><b>CloudEagle Integration Builder</b> &nbsp;·&nbsp; Independent concept by Paramjeet Patra</p>
+      </header>
+      <section class="chapter">
+        <h2>A successful request can still give the wrong answer</h2>
+        <div><p>An admin can describe the data they need, but the API decides how to get it. Each app handles sign-in, pagination and errors differently. A generated connector might return a perfectly valid first page and miss every page after it.</p><p>I chose a read-only user list as the first workflow. An admin can compare it with a known export and spot mistakes before anyone relies on the data. I’d leave actions like revoking access for a later release.</p></div>
+      </section>
+      <section class="study-demo">
+        <div>
+          <p class="eyebrow">INTERACTIVE EXAMPLE · SAMPLE DATA</p>
+          <h2>Test the user list</h2>
+          <p>Switch between two sample runs to see what the admin would review.</p>
+          <div class="study-switch" role="group" aria-label="Test the user list" hidden>
+            <button type="button" aria-pressed="true" aria-controls="example-0">First run</button>
+            <button type="button" aria-pressed="false" aria-controls="example-1">After the fix</button>
+          </div>
+        </div>
+        <div class="study-results" aria-live="polite" aria-atomic="true">
+          <div class="study-result" id="example-0">
+            <div class="study-preview"><div class="run"><small>USER SYNC · SANDBOX</small><strong>50 <i>of 83 users</i></strong><p>One page retrieved</p><div class="bar"><b></b></div><span>More records available. Deployment blocked.</span></div></div>
+            <div class="example-copy"><strong>Missing users</strong><p>The API returned a successful response and a link to another page. The count differs from the reference export, so the builder flags the missing page.</p></div>
+          </div>
+          <div class="study-result" id="example-1">
+            <div class="study-preview"><div class="run"><small>USER SYNC · SANDBOX</small><strong>83 <i>of 83 users</i></strong><p>Both pages retrieved</p><div class="bar complete"><b></b></div><span>All user IDs match. Admin approval required.</span></div></div>
+            <div class="example-copy"><strong>Ready for review</strong><p>The revised connector follows the next page link. The sandbox checks user IDs against the reference list so duplicates can’t hide missing users.</p></div>
+          </div>
+        </div>
+      </section>
+      <section class="chapter">
+        <h2>What the admin controls</h2>
+        <ol>
+          <li><h3>Describe the job</h3><p>Paste the API documentation link or upload an OpenAPI file. Ask for active users and confirm which fields should appear in the result.</p></li>
+          <li><h3>Check a sample</h3><p>The AI drafts the connector using the relevant API documentation. In a sandbox, the admin can inspect sample rows, missing fields and failed checks, then ask for a fix.</p></li>
+          <li><h3>Approve a version</h3><p>Only an authorised reviewer can approve a production run. The builder masks credentials in logs and keeps earlier versions available for rollback.</p></li>
+        </ol>
+      </section>
+      <section class="chapter">
+        <h2>Would it save engineering time?</h2>
+        <div><p>I’d compare similar user syncs built manually and with the builder. The clock starts when the admin requests a connector and stops when the first correct production sync finishes. I’d count engineering time spent fixing generated code, too.</p><div class="study-metric"><small>PROPOSED PILOT METRIC</small><strong>Time to first correct sync</strong></div><p>I’d track first-run sandbox failures, approval rates and production rollbacks. Faster setup would mean little if admins still had to reconcile every export by hand.</p></div>
+      </section>
+      <nav class="study-next" aria-label="More case studies">
+        <a href="./#case-studies">← All case studies</a>
+        <a class="button primary" href="socialpilot.html">SocialPilot Commerce →</a>
+      </nav>
+    </article>
+  </main>
+  <script src="case-studies.js"></script>
+</body>
+</html>
