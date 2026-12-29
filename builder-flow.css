@@ -1,0 +1,21 @@
+/* Shared interactive case study walkthroughs. */
+.guided-study .study-switch { gap:10px; }
+.guided-study .study-demo { margin-bottom:48px; }
+.guided-study .study-switch button { text-align:left; }
+.guided-study .flow-step { padding:24px; background:var(--wash); }
+.flow-step small { font-size:11px; color:var(--tone); font-weight:800; letter-spacing:.12em; }
+.flow-step h3 { margin:8px 0 18px; font-size:26px; letter-spacing:-.035em; line-height:1.14; }
+.flow-step dl { margin:0; border-radius:12px; padding:16px; background:var(--paper); }
+.flow-step dt { font-weight:750; font-size:12px; color:#555c47; }
+.flow-step dd { margin:2px 0 0; line-height:1.42; }
+.flow-step dd + dt { margin-top:12px; padding-top:12px; border-top:1px solid var(--line); }
+.guided-study .study-result:not([hidden]) + .study-result:not([hidden]) { margin-top:14px; }
+@media (min-width:761px) {
+  .guided-study .study-switch:not([hidden]) { display:grid; justify-items:start; }
+  .guided-study .study-results { align-self:center; }
+}
+@media (max-width:760px) {
+  .guided-study .flow-step { padding:18px 16px; }
+  .flow-step h3 { font-size:23px; }
+  .guided-study .study-demo { margin-bottom:36px; }
+}

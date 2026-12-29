@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An IT admin needs a list of active users. I designed a way to spot missing records before approving a production sync.">
-  <title>CloudEagle Integration Builder · Product case study · Paramjeet Patra</title>
+  <meta name="description" content="A no-code builder for CloudEagle that turns API documentation and a plain-language request into a testable SaaS integration for Finance, Operations and IT.">
+  <title>CloudEagle · AI-Powered No-Code Integration Builder · Paramjeet Patra</title>
   <link rel="stylesheet" href="styles.css?v=792440c">
-  <link rel="stylesheet" href="case-studies.css">
+  <link rel="stylesheet" href="case-studies.css?v=3">
+  <link rel="stylesheet" href="builder-flow.css">
 </head>
-<body class="study-page cloudeagle">
+<body class="study-page cloudeagle guided-study">
   <header class="nav">
     <a class="brand" href="./" aria-label="Paramjeet Patra home">PP</a>
     <nav aria-label="Portfolio">
@@ -19,47 +20,114 @@
   <main>
     <article class="study">
       <header class="study-intro">
-        <p class="eyebrow">PRODUCT CASE STUDY &nbsp; / &nbsp; AI · PLATFORM</p>
-        <h1>When is an AI-generated integration ready to run?</h1>
-        <p class="lede">“Fetch all active users” sounds like a small request. For an IT admin reviewing software licences, a connector that silently skips half the users could be worse than waiting for engineering.</p>
-        <p class="byline"><b>CloudEagle Integration Builder</b> &nbsp;·&nbsp; Independent concept by Paramjeet Patra</p>
+        <p class="eyebrow">CLOUDEAGLE &nbsp; / &nbsp; PRODUCT CASE STUDY</p>
+        <h1>AI-powered no-code integration builder</h1>
+        <p class="lede">Finance needs billing data. Operations wants to automate a workflow. IT needs to sync users. When the existing connector can’t do the job, all three teams have to wait for engineering.</p>
+        <p class="byline"><b>CloudEagle</b> &nbsp;·&nbsp; Independent concept by Paramjeet Patra</p>
       </header>
       <section class="chapter">
-        <h2>A successful request can still give the wrong answer</h2>
-        <div><p>An admin can describe the data they need, but the API decides how to get it. Each app handles sign-in, pagination and errors differently. A generated connector might return a perfectly valid first page and miss every page after it.</p><p>I chose a read-only user list as the first workflow. An admin can compare it with a known export and spot mistakes before anyone relies on the data. I’d leave actions like revoking access for a later release.</p></div>
+        <h2>Why a simple request takes engineering time</h2>
+        <div>
+          <p>Each SaaS app has its own rules for signing in, organising data and limiting requests. Engineers have to translate those rules into code for every new integration and maintain it as the API changes.</p>
+          <p>I proposed a builder that lets teams provide the app’s API documentation and describe what they want in plain language. AI generates the integration. The team can test it, refine it and approve it without writing code.</p>
+        </div>
       </section>
       <section class="study-demo">
         <div>
-          <p class="eyebrow">INTERACTIVE EXAMPLE · SAMPLE DATA</p>
-          <h2>Test the user list</h2>
-          <p>Switch between two sample runs to see what the admin would review.</p>
-          <div class="study-switch" role="group" aria-label="Test the user list" hidden>
-            <button type="button" aria-pressed="true" aria-controls="example-0">First run</button>
-            <button type="button" aria-pressed="false" aria-controls="example-1">After the fix</button>
+          <p class="eyebrow">INTERACTIVE CONCEPT</p>
+          <h2>From API docs to deployment</h2>
+          <p>I designed nine wireframes in Figma. This five-stage walkthrough shows how the builder would handle a Calendly user sync.</p>
+          <div class="study-switch" role="group" aria-label="Integration stages" hidden>
+            <button type="button" aria-pressed="true" aria-controls="example-0">1. Add API docs</button>
+            <button type="button" aria-pressed="false" aria-controls="example-1">2. Define the task</button>
+            <button type="button" aria-pressed="false" aria-controls="example-2">3. Generate code</button>
+            <button type="button" aria-pressed="false" aria-controls="example-3">4. Test and refine</button>
+            <button type="button" aria-pressed="false" aria-controls="example-4">5. Approve deployment</button>
           </div>
         </div>
         <div class="study-results" aria-live="polite" aria-atomic="true">
           <div class="study-result" id="example-0">
-            <div class="study-preview"><div class="run"><small>USER SYNC · SANDBOX</small><strong>50 <i>of 83 users</i></strong><p>One page retrieved</p><div class="bar"><b></b></div><span>More records available. Deployment blocked.</span></div></div>
-            <div class="example-copy"><strong>Missing users</strong><p>The API returned a successful response and a link to another page. The count differs from the reference export, so the builder flags the missing page.</p></div>
+            <div class="flow-step">
+              <small>01 / INPUT</small>
+              <h3>Start with the API documentation</h3>
+              <dl>
+                <dt>Source</dt><dd>Calendly API documentation</dd>
+                <dt>Import options</dt><dd>Documentation URL, OpenAPI file or Postman collection</dd>
+              </dl>
+            </div>
+            <div class="example-copy"><strong>What the builder reads</strong><p>The builder identifies available endpoints, authentication requirements and the structure of the data.</p></div>
           </div>
           <div class="study-result" id="example-1">
-            <div class="study-preview"><div class="run"><small>USER SYNC · SANDBOX</small><strong>83 <i>of 83 users</i></strong><p>Both pages retrieved</p><div class="bar complete"><b></b></div><span>All user IDs match. Admin approval required.</span></div></div>
-            <div class="example-copy"><strong>Ready for review</strong><p>The revised connector follows the next page link. The sandbox checks user IDs against the reference list so duplicates can’t hide missing users.</p></div>
+            <div class="flow-step">
+              <small>02 / USE CASE</small>
+              <h3>Describe what you need</h3>
+              <dl>
+                <dt>Request</dt><dd>“Fetch all active users.”</dd>
+                <dt>Use case</dt><dd>Data sync</dd>
+              </dl>
+            </div>
+            <div class="example-copy"><strong>What the user decides</strong><p>The user names the result they want. The builder retrieves the relevant sections of the API documentation to guide code generation.</p></div>
+          </div>
+          <div class="study-result" id="example-2">
+            <div class="flow-step">
+              <small>03 / CODE PREVIEW</small>
+              <h3>Review the generated integration</h3>
+              <dl>
+                <dt>API client</dt><dd>Authentication and data retrieval</dd>
+                <dt>Request handling</dt><dd>Pagination, rate limits and retries</dd>
+              </dl>
+            </div>
+            <div class="example-copy"><strong>What AI generates</strong><p>The builder creates the API client and the logic for the requested task. It labels the code as AI-generated and shows a confidence score. Developers can inspect the code.</p></div>
+          </div>
+          <div class="study-result" id="example-3">
+            <div class="flow-step">
+              <small>04 / SANDBOX</small>
+              <h3>Check the output in isolation</h3>
+              <dl>
+                <dt>Automated check</dt><dd>Does the response match the expected schema?</dd>
+                <dt>User review</dt><dd>Does the output match the request?</dd>
+              </dl>
+            </div>
+            <div class="example-copy"><strong>What happens if the result is wrong?</strong><p>The user can refine the request, regenerate the integration and run it again in the sandbox. Passing the test doesn’t deploy the integration.</p></div>
+          </div>
+          <div class="study-result" id="example-4">
+            <div class="flow-step">
+              <small>05 / DEPLOYMENT</small>
+              <h3>Review before going live</h3>
+              <dl>
+                <dt>Release control</dt><dd>Manual approval by an authorised user</dd>
+                <dt>Recovery</dt><dd>Version history and rollback</dd>
+              </dl>
+            </div>
+            <div class="example-copy"><strong>Who controls deployment?</strong><p>An authorised user approves the tested version for production. The builder records the change in an audit log and keeps the previous version available for rollback.</p></div>
           </div>
         </div>
       </section>
       <section class="chapter">
-        <h2>What the admin controls</h2>
+        <h2>What else could teams build?</h2>
         <ol>
-          <li><h3>Describe the job</h3><p>Paste the API documentation link or upload an OpenAPI file. Ask for active users and confirm which fields should appear in the result.</p></li>
-          <li><h3>Check a sample</h3><p>The AI drafts the connector using the relevant API documentation. In a sandbox, the admin can inspect sample rows, missing fields and failed checks, then ask for a fix.</p></li>
-          <li><h3>Approve a version</h3><p>Only an authorised reviewer can approve a production run. The builder masks credentials in logs and keeps earlier versions available for rollback.</p></li>
+          <li><h3>Data sync</h3><p>Finance could pull billing and usage data into a spending report. IT could keep a directory of users up to date.</p></li>
+          <li><h3>Workflow automation</h3><p>Operations could define what should happen when an event occurs, such as notifying a team in Slack when someone books a meeting.</p></li>
+          <li><h3>Monitoring and alerts</h3><p>Teams could set up alerts for failed integrations or unusual usage so they know when to investigate.</p></li>
         </ol>
       </section>
       <section class="chapter">
-        <h2>Would it save engineering time?</h2>
-        <div><p>I’d compare similar user syncs built manually and with the builder. The clock starts when the admin requests a connector and stops when the first correct production sync finishes. I’d count engineering time spent fixing generated code, too.</p><div class="study-metric"><small>PROPOSED PILOT METRIC</small><strong>Time to first correct sync</strong></div><p>I’d track first-run sandbox failures, approval rates and production rollbacks. Faster setup would mean little if admins still had to reconcile every export by hand.</p></div>
+        <h2>Where I put the controls</h2>
+        <div>
+          <p>A prebuilt connector is quick to set up when it supports the exact task. A custom API client gives developers more flexibility. I wanted non-technical users to describe a custom task while keeping the generated code available for developers to adapt and debug.</p>
+          <p><strong>Before deployment,</strong> every integration starts in a sandbox. The builder checks the response against the API schema. The user checks whether it answers the business question. Only an authorised person can approve a production release.</p>
+          <p><strong>In production,</strong> the design calls for encrypted credentials, masked API keys in logs and retries with increasing delays. Access controls limit who can edit an integration. Audit logs and version history help teams trace changes and roll back a faulty release.</p>
+        </div>
+      </section>
+      <section class="chapter">
+        <h2>How I’d measure success</h2>
+        <div>
+          <p>I’d compare the engineering hours needed to build similar integrations with and without the builder, including time spent fixing generated code.</p>
+          <div class="study-metric"><small>PROPOSED TARGET · UNVALIDATED</small><strong>70–80% fewer engineering hours per integration</strong></div>
+          <p><strong>Reliability.</strong> What share of generated integrations run without errors on the first sandbox attempt?</p>
+          <p><strong>Adoption.</strong> What share of users who validate an integration in the sandbox deploy it to production?</p>
+          <p><strong>Retention.</strong> How many organisations come back to build another integration?</p>
+        </div>
       </section>
       <nav class="study-next" aria-label="More case studies">
         <a href="./#case-studies">← All case studies</a>

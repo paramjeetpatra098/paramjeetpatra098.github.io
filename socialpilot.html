@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I started with a seller juggling five tools. A shopper helped me see why a fast reply alone might never lead to a sale.">
-  <title>SocialPilot Commerce · Product case study · Paramjeet Patra</title>
+  <meta name="description" content="A commerce concept for small Instagram sellers in India that connects product discovery, seller conversations, payments, delivery and verified reviews.">
+  <title>SocialPilot Commerce · Paramjeet Patra</title>
   <link rel="stylesheet" href="styles.css?v=792440c">
-  <link rel="stylesheet" href="case-studies.css">
+  <link rel="stylesheet" href="case-studies.css?v=3">
+  <link rel="stylesheet" href="builder-flow.css">
 </head>
-<body class="study-page socialpilot">
+<body class="study-page socialpilot guided-study">
   <header class="nav">
     <a class="brand" href="./" aria-label="Paramjeet Patra home">PP</a>
     <nav aria-label="Portfolio">
@@ -19,47 +20,114 @@
   <main>
     <article class="study">
       <header class="study-intro">
-        <p class="eyebrow">PRODUCT CASE STUDY &nbsp; / &nbsp; DISCOVERY · COMMERCE</p>
-        <h1>What makes a buyer trust an Instagram seller?</h1>
-        <p class="lede">Imagine finding a ₹2,400 necklace in a Reel. The seller replies instantly with a payment link. You still want to know if the silver is genuine and who will help if the parcel never arrives.</p>
+        <p class="eyebrow">SOCIALPILOT &nbsp; / &nbsp; PRODUCT CASE STUDY</p>
+        <h1>Turning Instagram interest into paid orders</h1>
+        <p class="lede">A small seller posts a Reel, answers DMs, shares details on WhatsApp, sends a UPI link and copies an address into a shipping tool. At any point the seller can lose track of the order or the buyer can lose confidence.</p>
         <p class="byline"><b>SocialPilot Commerce</b> &nbsp;·&nbsp; Independent concept by Paramjeet Patra</p>
       </header>
       <section class="chapter">
-        <h2>The question I almost missed</h2>
-        <div><p>I started by mapping the work of selling on Instagram. A seller might answer DMs, move to WhatsApp, send a UPI link and copy the address into a shipping tool. Bringing those steps together seemed like the obvious place to start.</p><p>Then I spoke with a shopper. She checked reviews, returns and delivery times before paying. Her biggest frustration came afterwards, when she had to chase the seller for updates. One interview gave me a hypothesis to test. Showing how the seller handles problems might help a buyer place that first order.</p></div>
+        <h2>What one shopper changed about my approach</h2>
+        <div>
+          <p>I started with the seller’s workload. Then I spoke to an Instagram shopper. Before sending ₹2,400 to someone she didn’t know, she looked for reviews, a return policy and a way to speak to a person. After paying, her biggest frustration was chasing the seller for delivery updates.</p>
+          <p>That conversation gave me a hypothesis. Bringing sales into one dashboard could save sellers time, but buyers also needed reasons to trust the shop at each step.</p>
+          <p>I proposed <strong>SocialPilot Commerce</strong>, a module that lets small sellers in India manage their catalogue, conversations, payments, shipping and reviews where they already schedule Instagram content.</p>
+        </div>
       </section>
       <section class="study-demo">
         <div>
-          <p class="eyebrow">INTERACTIVE EXAMPLE · SAMPLE DATA</p>
-          <h2>Who should answer the DM?</h2>
-          <p>Pick a buyer question to see when the conversation moves to the seller.</p>
-          <div class="study-switch" role="group" aria-label="Who should answer the DM?" hidden>
-            <button type="button" aria-pressed="true" aria-controls="example-0">Price check</button>
-            <button type="button" aria-pressed="false" aria-controls="example-1">Authenticity</button>
+          <p class="eyebrow">INTERACTIVE CONCEPT</p>
+          <h2>Follow an order from Reel to review</h2>
+          <p>Explore the same order from both sides. Priya is a solo jewellery seller and Aanya is a first-time buyer. Both are illustrative personas.</p>
+          <div class="study-switch" role="group" aria-label="Shopping journey" hidden>
+            <button type="button" aria-pressed="true" aria-controls="example-0">1. Discover</button>
+            <button type="button" aria-pressed="false" aria-controls="example-1">2. Ask</button>
+            <button type="button" aria-pressed="false" aria-controls="example-2">3. Pay</button>
+            <button type="button" aria-pressed="false" aria-controls="example-3">4. Deliver</button>
+            <button type="button" aria-pressed="false" aria-controls="example-4">5. Review</button>
           </div>
         </div>
         <div class="study-results" aria-live="polite" aria-atomic="true">
           <div class="study-result" id="example-0">
-            <div class="study-preview"><div class="chat"><small>BUYER</small><p>How much is the necklace?</p><small>SHOP ASSISTANT</small><p>It’s ₹2,400. Would you like to see the delivery and return options?</p></div></div>
-            <div class="example-copy"><strong>Automatic reply</strong><p>A price can come straight from the seller’s catalogue. The buyer gets a quick answer and can check the terms before paying.</p></div>
+            <div class="flow-step">
+              <small>01 / STOREFRONT</small>
+              <h3>A Reel catches Aanya’s eye</h3>
+              <dl>
+                <dt>Buyer</dt><dd>She opens the product tag to see the price, reviews, returns and delivery estimate.</dd>
+                <dt>Seller</dt><dd>Priya tags an item from her catalogue when scheduling the Reel.</dd>
+              </dl>
+            </div>
+            <div class="example-copy"><strong>Why start with a Reel?</strong><p>Priya already plans content in SocialPilot. Connecting a post to her mini-store gives the buyer a place to check the basics and a direct way to reach her.</p></div>
           </div>
           <div class="study-result" id="example-1">
-            <div class="study-preview"><div class="chat"><small>BUYER</small><p>Is this real silver?</p><small>SHOP ASSISTANT</small><p>I’ll ask the seller to confirm the material and share a close-up of the hallmark.</p></div></div>
-            <div class="example-copy"><strong>Seller handoff</strong><p>A claim about authenticity needs evidence. The seller receives the conversation and can respond with a photo. The assistant makes no claim about the metal.</p></div>
+            <div class="flow-step">
+              <small>02 / DIRECT MESSAGES</small>
+              <h3>“Is this real silver?”</h3>
+              <dl>
+                <dt>Buyer</dt><dd>Aanya wants the seller to confirm the material before she pays.</dd>
+                <dt>Seller</dt><dd>The assistant alerts Priya and passes her the conversation.</dd>
+              </dl>
+            </div>
+            <div class="example-copy"><strong>When should the bot step aside?</strong><p>It can answer routine questions about price or stock. A request for proof, a repeated question, a low-confidence answer or a request for a person triggers a handoff.</p></div>
+          </div>
+          <div class="study-result" id="example-2">
+            <div class="flow-step">
+              <small>03 / CHECKOUT</small>
+              <h3>Pay from the conversation</h3>
+              <dl>
+                <dt>Buyer</dt><dd>Aanya opens the checkout link in her DM, pays by UPI and receives confirmation.</dd>
+                <dt>Seller</dt><dd>Priya can also offer cash on delivery with an order limit.</dd>
+              </dl>
+            </div>
+            <div class="example-copy"><strong>Why confirm cash orders?</strong><p>Cash on delivery gives hesitant buyers another option. Confirming the order before shipping helps the seller avoid the cost of refused deliveries.</p></div>
+          </div>
+          <div class="study-result" id="example-3">
+            <div class="flow-step">
+              <small>04 / ORDER DASHBOARD</small>
+              <h3>Updates without chasing</h3>
+              <dl>
+                <dt>Buyer</dt><dd>Aanya gets a message when the order is packed, shipped, out for delivery and delivered.</dd>
+                <dt>Seller</dt><dd>Priya books the courier through Shiprocket and tracks the order in one place.</dd>
+              </dl>
+            </div>
+            <div class="example-copy"><strong>Why send messages after payment?</strong><p>The shopper I interviewed wanted the seller to keep her informed. A tracking number alone still left her checking for changes.</p></div>
+          </div>
+          <div class="study-result" id="example-4">
+            <div class="flow-step">
+              <small>05 / REVIEWS &amp; ANALYTICS</small>
+              <h3>One order helps the next buyer</h3>
+              <dl>
+                <dt>Buyer</dt><dd>Aanya can leave a rating, photo and review linked to her order after delivery.</dd>
+                <dt>Seller</dt><dd>Priya sees which Reel led to the sale and how much revenue it generated.</dd>
+              </dl>
+            </div>
+            <div class="example-copy"><strong>Why tie reviews to orders?</strong><p>Only customers who paid through the store can review that purchase. Their feedback appears on the storefront and can be shared in future conversations.</p></div>
           </div>
         </div>
       </section>
       <section class="chapter">
-        <h2>From the Reel to the doorstep</h2>
-        <ol>
-          <li><h3>Before payment</h3><p>A link in the seller’s bio opens a small storefront with the catalogue, verified reviews, return policy, delivery estimate and a way to reach the seller.</p></li>
-          <li><h3>At checkout</h3><p>The buyer can pay by UPI or choose cash on delivery where available. The seller can set an order limit and request confirmation before dispatch to reduce refused deliveries.</p></li>
-          <li><h3>After the sale</h3><p>The seller books delivery in the order dashboard. The buyer receives updates in the original conversation and can leave a verified review after delivery.</p></li>
-        </ol>
+        <h2>What sellers need as they grow</h2>
+        <div>
+          <p><strong>For a solo creator like Priya,</strong> the most urgent problem is missing a purchase enquiry overnight. She can import products from existing photos, sync the catalogue to WhatsApp Business and set up instant replies for common questions.</p>
+          <p><strong>For Rahul, a small menswear brand owner,</strong> the questions change. Which posts actually generate revenue? Which cash orders are likely to come back undelivered? I proposed linking orders to the posts that drove them and flagging higher-risk cash orders for review.</p>
+        </div>
       </section>
       <section class="chapter">
-        <h2>Would more conversations lead to orders?</h2>
-        <div><p>I’d start with small jewellery sellers who already schedule Instagram posts. I’d give both pilot groups the same checkout and compare a basic product page with one that also shows verified reviews, return terms and a direct route to the seller.</p><div class="study-metric"><small>PROPOSED PILOT METRIC</small><strong>Share of purchase enquiries that turn into paid orders</strong></div><p>I’d count cash orders only when collected and watch for returns, seller workload and delivery enquiries. I’d use the total value of orders processed as the longer-term business measure.</p></div>
+        <h2>How I’d launch and price it</h2>
+        <div>
+          <p>I’d offer a 30-day trial to existing SocialPilot users who already schedule Instagram posts. To reach more sellers, I’d test creator referrals and regional-language campaigns on Instagram and WhatsApp.</p>
+          <div class="study-metric"><small>PROPOSED PRICING FOR INDIA</small><strong>Free for up to 50 orders per month</strong></div>
+          <p><strong>Starter · ₹499/month.</strong> Unlimited orders, a mini-store and reviews for solo sellers.</p>
+          <p><strong>Growth · ₹1,499/month.</strong> Three Instagram accounts, cash-on-delivery risk scoring and sales analytics by post.</p>
+          <p><strong>Scale · 1% of order value.</strong> A proposed transaction fee for sellers processing more than ₹3 lakh a month.</p>
+        </div>
+      </section>
+      <section class="chapter">
+        <h2>How I’d measure success</h2>
+        <div>
+          <div class="study-metric" style="margin-top:0"><small>PRIMARY METRIC</small><strong>Gross merchandise value (GMV) processed through SocialPilot Commerce</strong></div>
+          <p>GMV captures the value of orders sellers close through the product. To understand what drives it, I’d track how many DMs become paid orders, how many sellers activate and stay active each month, and how many orders each seller receives.</p>
+          <p>I’d also track orders shipped within 48 hours, verified reviews, repeat purchases and seller retention. That would tell me whether the experience holds up after the first payment.</p>
+        </div>
       </section>
       <nav class="study-next" aria-label="More case studies">
         <a href="./#case-studies">← All case studies</a>
